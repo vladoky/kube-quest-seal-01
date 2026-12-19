@@ -1,0 +1,18 @@
+# ПЕЧАТЬ 1 — ХРАНИТЕЛЬ ЗНАКА
+# Хранитель не просыпается. Найди, что мешает ему, и разбуди его.
+# Когда он проснётся — прочитай его журнал.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: sigil-keeper
+  labels:
+    app: sigil-keeper
+    quest: seal-1
+spec:
+  containers:
+    - name: keeper
+      image: ngnix:1.25
+      command: ["sh", "-c", "echo $MSG_B64 | base64 -d; sleep 3600"]
+      env:
+        - name: MSG_B64
+          value: "0J/QldCn0JDQotCsIDEg0KHQndCv0KLQkArQpNCg0JDQk9Cc0JXQndCiIEk6IHNpZ2lsCktVQkUK"
